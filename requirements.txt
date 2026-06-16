@@ -1,0 +1,6 @@
+fastapi
+psycopg
+dotenv
+uvicorn
+sqlalchemy
+alembic
