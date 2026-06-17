@@ -4,3 +4,7 @@ dotenv
 uvicorn
 sqlalchemy
 alembic
+pydantic
+bcrypt
+PyJWT
+pydantic[email]
