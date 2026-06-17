@@ -1,3 +1,11 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(
+    0,
+    str(Path(__file__).resolve().parents[1] / "backend")
+)
+
 from logging.config import fileConfig
 
 from sqlalchemy import engine_from_config
@@ -18,11 +26,11 @@ if config.config_file_name is not None:
 # for 'autogenerate' support
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
-from backend.app.models.base import Base
-from backend.app.models.user import User
-from backend.app.models.task import Task
-from backend.app.models.project import Project
-from backend.app.models.project_members import project_members
+from app.models.base import Base
+from app.models.user import User
+from app.models.task import Task
+from app.models.project import Project
+from app.models.project_members import project_members
 target_metadata = Base.metadata
 
 # other values from the config, defined by the needs of env.py,

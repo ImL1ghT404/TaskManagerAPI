@@ -6,9 +6,8 @@ engine=create_engine(DATABASE_URL)
 
 SessionLocal=sessionmaker(bind=engine)
 
-db=SessionLocal()
-
 def get_db():
+    db = SessionLocal()
     try:
         yield db
     finally:
