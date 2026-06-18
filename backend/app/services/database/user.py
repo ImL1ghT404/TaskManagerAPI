@@ -1,7 +1,7 @@
 from app.models.user import User
 from enum import Enum
 from sqlalchemy import select
-from app.sheme.userupdate import UserUpdate
+from app.sheme.user import UserUpdate
 from app.services.hash import HashService
 
 class UserInfoType(str, Enum):

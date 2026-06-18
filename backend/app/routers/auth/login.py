@@ -3,8 +3,8 @@ from fastapi.responses import JSONResponse
 from app.models.base import get_db
 from app.sheme.login import Login
 from app.services.hash import HashService
-from app.services.token import TokenService, TokenType
-from app.services.database import UserService
+from app.services.token.token import TokenService, TokenType
+from app.services.database.user import UserService
 from config import (
     ACCESS_EXP_TIME,
     REFRESH_EXP_TIME

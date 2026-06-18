@@ -2,9 +2,9 @@ from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import JSONResponse
 from app.sheme.registration import Registration
 from app.services.hash import HashService
-from app.services.database import UserService
+from app.services.database.user import UserService
 from app.models.base import get_db
-from app.services.token import TokenService, TokenType
+from app.services.token.token import TokenService, TokenType
 from config import (
     ACCESS_EXP_TIME,
     REFRESH_EXP_TIME
