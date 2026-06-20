@@ -10,8 +10,16 @@ from app.sheme.task import TaskResponse
 
 router=APIRouter()
 
-@router.get("/tasks/{task_id}", response_model=TaskResponse)
-def get_tasks(task_id: int, requests: Request, db=Depends(get_db)):
+@router.get(
+    "/tasks/{task_id}", 
+    response_model=TaskResponse, 
+    tags=["Tasks"]
+)
+def get_tasks(
+    task_id: int, 
+    requests: Request, 
+    db=Depends(get_db)
+):
     # Get user_id 
     user_id=get_user_id_by_cookie(requests)
 
@@ -19,7 +27,10 @@ def get_tasks(task_id: int, requests: Request, db=Depends(get_db)):
     task_service=TaskService(db)
 
     # Get tasks
-    task=task_service.get_task_by_id_and_owner_id(task_id, user_id)
+    task=task_service.get_task_by_id_and_owner_id(
+        task_id, 
+        user_id
+    )
 
     # Send task
     return task

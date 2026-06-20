@@ -19,8 +19,14 @@ from config import (
 
 router=APIRouter()
 
-@router.post("/login")
-def login(data: Login, db=Depends(get_db)):
+@router.post(
+    "/login", 
+    tags=["Auth"]
+)
+def login(
+    data: Login, 
+    db=Depends(get_db)
+):
     # Create service
     hash_service=HashService()
     user_service=UserService(db)
@@ -34,7 +40,10 @@ def login(data: Login, db=Depends(get_db)):
         )
     
     # Check password
-    check_password=hash_service.check_password(data.password, user.password)
+    check_password=hash_service.check_password(
+        data.password, 
+        user.password
+    )
     if check_password is False:
         raise HTTPException(
             status_code=401,
@@ -50,8 +59,14 @@ def login(data: Login, db=Depends(get_db)):
     )
 
     # Create tokens
-    access_token=token_service.create_token(user.id, TokenType.access)
-    refresh_token=token_service.create_token(user.id, TokenType.refresh)
+    access_token=token_service.create_token(
+        user.id, 
+        TokenType.access
+    )
+    refresh_token=token_service.create_token(
+        user.id, 
+        TokenType.refresh
+    )
 
     # Put access token
     response.set_cookie(

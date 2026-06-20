@@ -19,8 +19,14 @@ from config import (
 
 router=APIRouter()
 
-@router.post("/registration")
-def registration(data: Registration, db=Depends(get_db)):
+@router.post(
+    "/registration", 
+    tags=["Auth"]
+)
+def registration(
+    data: Registration, 
+    db=Depends(get_db)
+):
     # Create services
     hash_service=HashService()
     db_service=UserService(db)
@@ -61,8 +67,14 @@ def registration(data: Registration, db=Depends(get_db)):
         )
 
     # Gen tokens
-    access_token=token_service.create_token(user.id, TokenType.access)
-    refresh_token=token_service.create_token(user.id, TokenType.refresh)
+    access_token=token_service.create_token(
+        user.id, 
+        TokenType.access
+    )
+    refresh_token=token_service.create_token(
+        user.id, 
+        TokenType.refresh
+    )
 
     # Create response
     response=JSONResponse(

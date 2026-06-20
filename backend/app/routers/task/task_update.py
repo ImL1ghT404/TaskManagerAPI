@@ -13,8 +13,17 @@ from app.services.database.project import ProjectService
 
 router=APIRouter()
 
-@router.patch("/tasks/{task_id}", response_model=TaskResponse)
-def update_task(task_id: int, task_data: TaskUpdate, requests: Request, db=Depends(get_db)):
+@router.patch(
+    "/tasks/{task_id}", 
+    response_model=TaskResponse, 
+    tags=["Tasks"]
+)
+def update_task(
+    task_id: int, 
+    task_data: TaskUpdate, 
+    requests: Request, 
+    db=Depends(get_db)
+):
     # Get user_id 
     user_id=get_user_id_by_cookie(requests)
 
@@ -41,7 +50,10 @@ def update_task(task_id: int, task_data: TaskUpdate, requests: Request, db=Depen
             )
 
     # Update task
-    task=task_service.update_task(task_id, user_id, task_data)
+    task=task_service.update_task(
+        task_id, user_id, 
+        task_data
+    )
     if task is None:
         raise HTTPException(
             status_code=404,

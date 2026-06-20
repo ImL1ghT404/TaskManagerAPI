@@ -5,7 +5,11 @@ class ProjectService:
     def __init__(self, db):
         self.db=db
 
-    def get_project_by_id_and_owner_id(self, project_id: int, owner_id: int):
+    def get_project_by_id_and_owner_id(
+            self, 
+            project_id: int, 
+            owner_id: int
+        ):
         return self.db.execute(
             select(Project).where(
                 Project.id == project_id,

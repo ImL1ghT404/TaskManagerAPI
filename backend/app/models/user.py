@@ -11,13 +11,10 @@ class User(Base):
     password = Column(String, nullable=False)
     date_registration = Column(DateTime, server_default=func.now())
 
-    # особисті задачі (project_id = null)
     tasks = relationship("Task", back_populates="owner")
 
-    # проекти, які цей юзер заснував
     owned_projects = relationship("Project", back_populates="founder")
 
-    # проекти, в яких юзер є учасником (включно з тими, що сам заснував, якщо додати себе в members)
     projects = relationship(
         "Project",
         secondary=project_members,

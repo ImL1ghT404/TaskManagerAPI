@@ -30,19 +30,28 @@ class UserService:
         self.db.refresh(user)
         return user
     
-    def get_user_by_id(self, user_id: int):
+    def get_user_by_id(
+            self, 
+            user_id: int
+        ):
         return self.db.execute(
             select(User).where(User.id == user_id)
         ).scalar_one_or_none()
 
 
-    def get_user_by_username(self, username: str):
+    def get_user_by_username(
+            self, 
+            username: str
+        ):
         return self.db.execute(
             select(User).where(User.username == username)
         ).scalar_one_or_none()
 
 
-    def get_user_by_email(self, email: str):
+    def get_user_by_email(
+            self, 
+            email: str
+        ):
         return self.db.execute(
             select(User).where(User.email == email)
         ).scalar_one_or_none()
@@ -60,7 +69,9 @@ class UserService:
             return True
       
     def update_user(
-            self, user_id: int, user_data: UserUpdate
+            self, 
+            user_id: int, 
+            user_data: UserUpdate
     ):
         user=self.get_user_by_id(user_id)
         if not user:

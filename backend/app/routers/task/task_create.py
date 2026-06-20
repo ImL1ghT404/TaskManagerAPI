@@ -10,7 +10,11 @@ from app.sheme.task import TaskResponse
 
 router=APIRouter()
 
-@router.post("/tasks", response_model=TaskResponse)
+@router.post(
+    "/tasks", 
+    response_model=TaskResponse, 
+    tags=["Tasks"]
+)
 def create_task(
     header: str,
     content: str,

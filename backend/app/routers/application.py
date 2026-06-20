@@ -8,12 +8,17 @@ from app.routers.task.task_delete import router as delete_task_router
 from app.routers.task.tasks_read import router as read_tasks_router
 from app.routers.task.task_update import router as update_task_router
 
-app=FastAPI("Task-Manager-API")
+app=FastAPI(title="Task-Manager-API")
 
+# Auth
 app.include_router(login_router)
 app.include_router(register_router)
+
+# Task
 app.include_router(create_task_router)
 app.include_router(read_tasks_router)
-app.include_router(delete_task_router)
 app.include_router(read_task_router)
+app.include_router(delete_task_router)
 app.include_router(update_task_router)
+
+# Project

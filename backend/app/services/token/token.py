@@ -17,7 +17,11 @@ class TokenType(str, Enum):
     refresh = "refresh"
 
 class TokenService:
-    def create_token(self, user_id: int, token_type: TokenType):
+    def create_token(
+            self, 
+            user_id: int, 
+            token_type: TokenType
+        ):
         if token_type == TokenType.access:
             secret_key_type = ACCESS_SECRET_KEY
             exp_time = ACCESS_EXP_TIME
@@ -34,7 +38,11 @@ class TokenService:
         return jwt.encode(payload, secret_key_type, algorithm="HS256")
 
 
-    def check_token(self, token: str, token_type: TokenType):
+    def check_token(
+            self, 
+            token: str, 
+            token_type: TokenType
+        ):
         if token_type == TokenType.access:
             secret_key_type = ACCESS_SECRET_KEY
         else:

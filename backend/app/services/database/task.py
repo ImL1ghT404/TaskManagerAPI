@@ -28,22 +28,35 @@ class TaskService:
 
         return task
 
-    def get_tasks_by_owner_id(self, owner_id: int):
+    def get_tasks_by_owner_id(
+            self, 
+            owner_id: int
+        ):
         return self.db.execute(
             select(Task).where(Task.owner_id == owner_id)
         ).scalars().all()
 
-    def get_tasks_by_header(self, header: str):
+    def get_tasks_by_header(
+            self, 
+            header: str
+        ):
         return self.db.execute(
             select(Task).where(Task.header == header)
         ).scalars().all()
 
-    def get_tasks_by_project_id(self, project_id: int):
+    def get_tasks_by_project_id(
+            self, 
+            project_id: int
+        ):
         return self.db.execute(
             select(Task).where(Task.project_id == project_id)
         ).scalars().all()
 
-    def get_task_by_id_and_owner_id(self, task_id: int, owner_id: int):
+    def get_task_by_id_and_owner_id(
+            self, 
+            task_id: int, 
+            owner_id: int
+        ):
         return self.db.execute(
             select(Task).where(
                 Task.id == task_id,
@@ -51,7 +64,12 @@ class TaskService:
             )
         ).scalar_one_or_none()
 
-    def update_task(self, task_id: int, owner_id: int, task_data: TaskUpdate) -> Task | None:
+    def update_task(
+            self, 
+            task_id: int, 
+            owner_id: int, 
+            task_data: TaskUpdate
+        ) -> Task | None:
         task = self.get_task_by_id_and_owner_id(task_id, owner_id)
 
         if not task:
@@ -71,8 +89,15 @@ class TaskService:
 
         return task
 
-    def delete_task(self, task_id: int, owner_id: int):
-        task = self.get_task_by_id_and_owner_id(task_id, owner_id)
+    def delete_task(
+            self, 
+            task_id: int,
+            owner_id: int
+        ):
+        task = self.get_task_by_id_and_owner_id(
+            task_id, 
+            owner_id
+        )
 
         if not task:
             return False
