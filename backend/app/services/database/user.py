@@ -55,6 +55,18 @@ class UserService:
         return self.db.execute(
             select(User).where(User.email == email)
         ).scalar_one_or_none()
+    
+
+
+    def get_users_by_names(
+            self, 
+            members_name: list[str]
+    ):
+        return self.db.execute(
+            select(User).where(
+                User.username.in_(members_name)
+            )
+        ).scalars().all()
 
     def delete_user(
             self,

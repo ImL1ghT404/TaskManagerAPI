@@ -5,3 +5,7 @@ class UserUpdate(Base):
     username: Optional[str] = None
     email: Optional[str] = None
     password: Optional[str] = None
+
+class UserDataProject(Base):
+    id: int
+    username: str
