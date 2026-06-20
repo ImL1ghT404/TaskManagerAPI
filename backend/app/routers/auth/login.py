@@ -1,9 +1,16 @@
-from fastapi import APIRouter, HTTPException, Depends
+from fastapi import (
+    APIRouter, 
+    HTTPException, 
+    Depends
+)
 from fastapi.responses import JSONResponse
 from app.models.base import get_db
 from app.sheme.login import Login
 from app.services.hash import HashService
-from app.services.token.token import TokenService, TokenType
+from app.services.token.token import (
+    TokenService, 
+    TokenType
+)
 from app.services.database.user import UserService
 from config import (
     ACCESS_EXP_TIME,

@@ -1,7 +1,5 @@
 from fastapi import HTTPException, Request
-
 from app.services.token.token import TokenService, TokenType
-
 
 def get_user_id_by_cookie(request: Request):
     token_service = TokenService()

@@ -1,6 +1,10 @@
 import jwt
 from enum import Enum
-from datetime import datetime, timezone, timedelta
+from datetime import (
+    datetime, 
+    timezone, 
+    timedelta
+)
 from config import (
     ACCESS_EXP_TIME,
     REFRESH_EXP_TIME,
@@ -11,7 +15,6 @@ from config import (
 class TokenType(str, Enum):
     access = "access"
     refresh = "refresh"
-
 
 class TokenService:
     def create_token(self, user_id: int, token_type: TokenType):

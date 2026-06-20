@@ -1,4 +1,3 @@
-# app/models/project.py
 from sqlalchemy import Column, String, Integer, DateTime, ForeignKey, func
 from sqlalchemy.orm import relationship
 from app.models.base import Base

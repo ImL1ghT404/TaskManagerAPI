@@ -1,4 +1,3 @@
-# app/models/user.py
 from sqlalchemy import Column, String, Integer, DateTime, func
 from sqlalchemy.orm import relationship
 from app.models.base import Base

@@ -1,12 +1,16 @@
-from fastapi import APIRouter, Depends
+from fastapi import (
+    APIRouter, 
+    Depends
+)
 from fastapi.requests import Request
 from app.services.database.task import TaskService
 from app.models.base import get_db
 from app.services.token.functions.get_id_by_cookie import get_user_id_by_cookie
+from app.sheme.task import TaskResponse
 
 router=APIRouter()
 
-@router.post("/tasks")
+@router.post("/tasks", response_model=TaskResponse)
 def create_task(
     header: str,
     content: str,
@@ -17,16 +21,14 @@ def create_task(
     task_service=TaskService(db)
 
     # Get user_Id
-    owner_id=get_user_id_by_cookie(requests)
+    user_id=get_user_id_by_cookie(requests)
 
     # Create task
     task=task_service.create_task(
-        owner_id,
+        user_id,
         header,
         content
     )
 
-    return {
-        "header":header,
-        "content":content
-    }
+    # Send task
+    return task

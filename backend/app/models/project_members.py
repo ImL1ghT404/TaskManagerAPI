@@ -1,8 +1,6 @@
-# app/models/project_members.py
 from sqlalchemy import Table, Column, Integer, ForeignKey
 from app.models.base import Base
 
-# проміжна таблиця для зв'язку "багато-до-багатьох" User <-> Project
 project_members = Table(
     "project_members",
     Base.metadata,

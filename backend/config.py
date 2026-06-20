@@ -7,11 +7,8 @@ load_dotenv()
 DATABASE_URL=os.getenv("DATABASE_URL")
 
 # Time exp token (seconds)
-# ACCESS_EXP_TIME=15 
-# REFRESH_EXP_TIME=60*60*24*7 # 7 days
-ACCESS_EXP_TIME=15 
+ACCESS_EXP_TIME=15*60
 REFRESH_EXP_TIME=60*60*24*7 # 7 days
-
 
 # Secret keys
 ACCESS_SECRET_KEY=os.getenv("access_secret_key")

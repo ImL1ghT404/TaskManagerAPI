@@ -51,11 +51,11 @@ class TaskService:
             )
         ).scalar_one_or_none()
 
-    def update_task(self, task_id: int, owner_id: int, task_data: TaskUpdate):
+    def update_task(self, task_id: int, owner_id: int, task_data: TaskUpdate) -> Task | None:
         task = self.get_task_by_id_and_owner_id(task_id, owner_id)
 
         if not task:
-            return False
+            return None
 
         if task_data.header is not None:
             task.header = task_data.header
@@ -81,3 +81,5 @@ class TaskService:
         self.db.commit()
 
         return True
+    
+    

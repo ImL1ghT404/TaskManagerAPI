@@ -10,4 +10,12 @@ class TaskCreate(Base):
 class TaskUpdate(Base):
     header: Optional[str] = None
     content: Optional[str] = None
-    project_id: Optional[str] = None
+    project_id: Optional[int] | None = None
+
+class TaskResponse(Base):
+    id: int
+    header: str
+    content: str
+
+class TasksResponse(Base):
+    tasks: list[TaskResponse]
