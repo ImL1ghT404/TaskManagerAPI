@@ -1,7 +1,8 @@
 from fastapi import (
     APIRouter, 
     Depends, 
-    HTTPException
+    HTTPException,
+    Response
 )
 from fastapi.responses import JSONResponse
 from app.sheme.registration import Registration
@@ -25,14 +26,13 @@ router=APIRouter()
 )
 def registration(
     data: Registration, 
+    response: Response,
     db=Depends(get_db)
-):
-    # Create services
+) -> dict:
     hash_service=HashService()
     db_service=UserService(db)
     token_service=TokenService()
 
-    # Check unique username
     unique_username = db_service.get_user_by_username(data.username)
 
     if unique_username:
@@ -41,7 +41,6 @@ def registration(
             detail="Username already taken"
         )
     
-    # Check unique email
     unique_email = db_service.get_user_by_email(data.email)
 
     if unique_email:
@@ -50,10 +49,8 @@ def registration(
             detail="Email already taken"
         )
 
-    # Hash password
     hased_password=hash_service.hash_password(data.password)
     
-    # Add user to db
     user=db_service.create_user(
         data.username,
         data.email,
@@ -66,23 +63,16 @@ def registration(
             content={"message": "Registration failed"}
         )
 
-    # Gen tokens
     access_token=token_service.create_token(
         user.id, 
         TokenType.access
     )
+    
     refresh_token=token_service.create_token(
         user.id, 
         TokenType.refresh
     )
 
-    # Create response
-    response=JSONResponse(
-        status_code=200,
-        content={'message':"You have successfully registered!"}
-    )
-
-    # Put access token
     response.set_cookie(
         key="access_token",
         value=access_token,
@@ -92,7 +82,6 @@ def registration(
         max_age=ACCESS_EXP_TIME
     )
 
-    # Put refresh token
     response.set_cookie(
         key="refresh_token",
         value=refresh_token,
@@ -102,5 +91,4 @@ def registration(
         max_age=REFRESH_EXP_TIME
     )
 
-    # Send response
-    return response
+    return {'message':"You have successfully registered!"}

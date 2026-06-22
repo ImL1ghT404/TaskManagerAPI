@@ -20,23 +20,19 @@ def delete_task(
     requests: Request, 
     db=Depends(get_db)
 ):
-    # Create service
     task_service=TaskService(db)
 
-    # Get user_Id
     user_id=get_user_id_by_cookie(requests)
 
     is_deleted=task_service.delete_task(
         task_id, 
         user_id
     )
+    
     if is_deleted is False:
         raise HTTPException(
             status_code=404,
             detail="Task is not found!"
         )
     
-    return JSONResponse(
-        status_code=200,
-        content="Task has deleted!"
-    )
+    return {"message":"Task has deleted!"}

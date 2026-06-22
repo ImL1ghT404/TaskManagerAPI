@@ -12,8 +12,10 @@ from app.routers.project.project_delete import router as delete_project_router
 from app.routers.project.projects_read import router as read_projects_router
 from app.routers.project.project_read import router as read_project_router
 from app.routers.project.project_update import router as update_project_router
+from app.routers.project.project_read_task import router as read_task_project_router
+from app.routers.project.project_read_tasks import router as read_tasks_project_router
 
-app=FastAPI(title="Task-Manager-API")
+app=FastAPI(title="Task-Manager-API",)
 
 # Auth
 app.include_router(login_router)
@@ -32,3 +34,7 @@ app.include_router(delete_project_router)
 app.include_router(read_projects_router)
 app.include_router(read_project_router)
 app.include_router(update_project_router)
+
+# Project task
+app.include_router(read_task_project_router)
+app.include_router(read_tasks_project_router)

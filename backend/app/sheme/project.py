@@ -16,3 +16,5 @@ class ProjectsResponse(Base):
     projects: list[ProjectResponse]
 
 
+class ProjectCreate(Base):
+    name: str

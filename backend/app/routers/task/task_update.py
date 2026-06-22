@@ -23,15 +23,12 @@ def update_task(
     task_data: TaskUpdate, 
     requests: Request, 
     db=Depends(get_db)
-):
-    # Get user_id 
+) -> dict:
     user_id=get_user_id_by_cookie(requests)
 
-    # Create services
     task_service=TaskService(db)
     project_service=ProjectService(db)
 
-    # Check project:
     if task_data.project_id is not None:
         if task_data.project_id <= 0:
             raise HTTPException(
@@ -49,16 +46,15 @@ def update_task(
                 detail="Project not found"
             )
 
-    # Update task
     task=task_service.update_task(
         task_id, user_id, 
         task_data
     )
+
     if task is None:
         raise HTTPException(
             status_code=404,
             detail="Task is not found!"
         )
     
-    # Send updated task
     return task

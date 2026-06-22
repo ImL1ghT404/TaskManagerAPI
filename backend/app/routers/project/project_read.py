@@ -20,7 +20,7 @@ def read_project(
     project_id: int,
     request: Request,
     db=Depends(get_db)
-):
+) -> dict:
     # Create services
     project_service=ProjectService(db)
 

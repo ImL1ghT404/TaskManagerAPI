@@ -18,17 +18,13 @@ router=APIRouter()
 def read_projects(
     request: Request,
     db=Depends(get_db)
-):
-    # Create services
+) -> dict:
     project_service=ProjectService(db)
 
-    # Get user_id
     user_id=get_user_id_by_cookie(request)
 
-    # Get porjects
     projects=project_service.get_projects_by_founder_id(user_id)
 
-    # Send response
     return {
         "projects": projects
     }

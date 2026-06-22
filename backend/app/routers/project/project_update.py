@@ -22,24 +22,21 @@ def update_project(
     project_data: ProjectUpdate,
     request: Request,
     db=Depends(get_db)
-):
-    # Create service
+) -> dict:
     project_service=ProjectService(db)
 
-    # Get user_id
     user_id=get_user_id_by_cookie(request)
 
-    # Update project
     project=project_service.update_project(
         project_id,
         user_id,
         project_data
     )
+
     if project is None:
         raise HTTPException(
             status_code=404,
             detail="Project has not found!"
         )
 
-    # Send response
     return project

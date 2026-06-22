@@ -2,10 +2,9 @@ from app.sheme.base import Base
 from typing import Optional
 
 class TaskCreate(Base):
-    owner_id: int
-    project_id: int | None = None
     header: str
     content: str
+    project_id: None | int = None
 
 class TaskUpdate(Base):
     header: Optional[str] = None
@@ -16,6 +15,8 @@ class TaskResponse(Base):
     id: int
     header: str
     content: str
+    project_id: int | None
 
 class TasksResponse(Base):
     tasks: list[TaskResponse]
+

@@ -18,25 +18,22 @@ def delete_project(
     request: Request, 
     project_id: int,
     db=Depends(get_db)
-):
-    # Create service
+) -> dict:
     project_service=ProjectService(db)
 
-    # Get user_id
     user_id=get_user_id_by_cookie(request)
 
-    # Delete project
     is_deleted=project_service.delete_project(
         user_id, 
         project_id
     )
+    
     if is_deleted is None:
         raise HTTPException(
             status_code=404,
             detail="Project not found!"
         )
 
-    # Send response
     return {
         "message": "Project has deleted!"
     }

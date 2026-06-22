@@ -1,7 +1,8 @@
 from fastapi import (
     APIRouter, 
     HTTPException, 
-    Depends
+    Depends,
+    Response
 )
 from fastapi.responses import JSONResponse
 from app.models.base import get_db
@@ -25,40 +26,32 @@ router=APIRouter()
 )
 def login(
     data: Login, 
+    response: Response,
     db=Depends(get_db)
-):
-    # Create service
+) -> dict:
     hash_service=HashService()
     user_service=UserService(db)
     token_service=TokenService()
 
-    # Get user
     user=user_service.get_user_by_username(data.username)
+
     if not user:
         raise HTTPException(
-            status_code=404
+            status_code=401,
+            detail="Invalid credentials"
         )
     
-    # Check password
     check_password=hash_service.check_password(
         data.password, 
         user.password
     )
+
     if check_password is False:
         raise HTTPException(
             status_code=401,
-            detail="Invalid password"
+            detail="Invalid credentials"
         )
-    
-    # Create response
-    response=JSONResponse(
-        status_code=200,
-        content={
-            'message':"You are login in!"
-        }
-    )
 
-    # Create tokens
     access_token=token_service.create_token(
         user.id, 
         TokenType.access
@@ -68,7 +61,6 @@ def login(
         TokenType.refresh
     )
 
-    # Put access token
     response.set_cookie(
         key="access_token",
         value=access_token,
@@ -78,7 +70,6 @@ def login(
         max_age=ACCESS_EXP_TIME
     )
 
-    # Put refresh token
     response.set_cookie(
         key="refresh_token",
         value=refresh_token,
@@ -88,5 +79,4 @@ def login(
         max_age=REFRESH_EXP_TIME
     )
 
-    # Send response
-    return response
+    return {"message": "Login successful"}

@@ -47,11 +47,21 @@ class ProjectService:
             )
         ).scalars().all()
     
+    def get_project_by_founder_id(
+            self,
+            founder_id: int
+    ) -> Project:
+        return self.db.execute(
+            select(Project).where(
+                Project.founder_id == founder_id
+            )
+        ).scalar_one_or_none()
+    
     def get_project_by_id_and_founder_id(
             self, 
             founder_id: int,
             project_id: int
-    ):
+    ) -> Project:
         return self.db.execute(
             select(Project).where(
                 Project.id==project_id,
@@ -64,7 +74,7 @@ class ProjectService:
             project_id: int,
             founder_id: int,
             project_data: ProjectUpdate
-    ):
+    ) -> Project:
         project=self.get_project_by_id_and_founder_id(
             founder_id,
             project_id
@@ -90,7 +100,7 @@ class ProjectService:
             self,
             founder_id: int,
             project_id: int
-    ):
+    ) -> bool:
         project=self.get_project_by_id_and_founder_id(
             founder_id, 
             project_id

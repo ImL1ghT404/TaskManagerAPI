@@ -18,14 +18,11 @@ router=APIRouter()
 def get_tasks(
     requests: Request, 
     db=Depends(get_db)
-):
-    # Get user_id 
+) -> dict:
     user_id=get_user_id_by_cookie(requests)
 
-    # Create services
     task_service=TaskService(db)
 
-    # Get tasks
     tasks=task_service.get_tasks_by_owner_id(user_id)
 
     return {

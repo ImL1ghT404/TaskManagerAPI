@@ -19,7 +19,7 @@ class UserService:
             username: str,
             email: str,
             password: str
-    ):
+    ) -> User:
         user=User(
             username=username,
             email=email,
@@ -33,7 +33,7 @@ class UserService:
     def get_user_by_id(
             self, 
             user_id: int
-        ):
+        ) -> User:
         return self.db.execute(
             select(User).where(User.id == user_id)
         ).scalar_one_or_none()
@@ -42,7 +42,7 @@ class UserService:
     def get_user_by_username(
             self, 
             username: str
-        ):
+        ) -> User:
         return self.db.execute(
             select(User).where(User.username == username)
         ).scalar_one_or_none()
@@ -51,17 +51,15 @@ class UserService:
     def get_user_by_email(
             self, 
             email: str
-        ):
+        ) -> User:
         return self.db.execute(
             select(User).where(User.email == email)
         ).scalar_one_or_none()
     
-
-
     def get_users_by_names(
             self, 
             members_name: list[str]
-    ):
+    ) -> list[User]:
         return self.db.execute(
             select(User).where(
                 User.username.in_(members_name)
@@ -71,7 +69,7 @@ class UserService:
     def delete_user(
             self,
             username: str
-    ):
+    ) -> bool:
         user=self.get_user_by_username(username)
         if not user:
             return False
@@ -84,7 +82,7 @@ class UserService:
             self, 
             user_id: int, 
             user_data: UserUpdate
-    ):
+    ) -> User:
         user=self.get_user_by_id(user_id)
         if not user:
             return None
@@ -99,4 +97,5 @@ class UserService:
             user.password=self.hash_service.hash_password(user_data.password)
 
         self.db.commit()
-        return True
+        self.db.refresh(user)
+        return user

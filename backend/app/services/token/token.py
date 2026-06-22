@@ -21,7 +21,7 @@ class TokenService:
             self, 
             user_id: int, 
             token_type: TokenType
-        ):
+        ) -> str:
         if token_type == TokenType.access:
             secret_key_type = ACCESS_SECRET_KEY
             exp_time = ACCESS_EXP_TIME
@@ -37,12 +37,11 @@ class TokenService:
 
         return jwt.encode(payload, secret_key_type, algorithm="HS256")
 
-
     def check_token(
             self, 
             token: str, 
             token_type: TokenType
-        ):
+        ) -> dict:
         if token_type == TokenType.access:
             secret_key_type = ACCESS_SECRET_KEY
         else:

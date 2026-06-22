@@ -1,38 +1,68 @@
 from fastapi import (
     APIRouter, 
-    Depends
+    Depends,
+    HTTPException
 )
 from fastapi.requests import Request
 from app.services.database.task import TaskService
 from app.models.base import get_db
 from app.services.token.functions.get_id_by_cookie import get_user_id_by_cookie
 from app.sheme.task import TaskResponse
+from app.sheme.task import TaskCreate
+from app.services.database.project import ProjectService
 
 router=APIRouter()
 
 @router.post(
-    "/tasks", 
-    response_model=TaskResponse, 
+    "/tasks",
+    response_model=TaskResponse,
     tags=["Tasks"]
 )
 def create_task(
-    header: str,
-    content: str,
-    requests: Request,
+    task_data: TaskCreate,
+    request: Request,
     db=Depends(get_db),
-):
-    # Create service
-    task_service=TaskService(db)
+) -> dict:
+    task_service = TaskService(db)
+    project_service = ProjectService(db)
 
-    # Get user_Id
-    user_id=get_user_id_by_cookie(requests)
+    user_id = get_user_id_by_cookie(request)
 
-    # Create task
-    task=task_service.create_task(
+    if task_data.project_id is not None:
+        if task_data.project_id <= 0:
+            raise HTTPException(
+                status_code=400,
+                detail="Invalid project id"
+            )
+
+        project = project_service.get_project_by_id_and_founder_id(
+            user_id,
+            task_data.project_id
+        )
+
+        if not project:
+            raise HTTPException(
+                status_code=404,
+                detail="Project not found"
+            )
+
+    task = task_service.create_task(
         user_id,
-        header,
-        content
+        task_data.header,
+        task_data.content,
+        task_data.project_id
     )
 
-    # Send task
+    if task is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Task creation failed"
+        )
+
+    if task is False:
+        raise HTTPException(
+            status_code=403,
+            detail="Incorrect project id"
+        )
+
     return task

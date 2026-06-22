@@ -19,18 +19,14 @@ def get_tasks(
     task_id: int, 
     requests: Request, 
     db=Depends(get_db)
-):
-    # Get user_id 
+) -> dict:
     user_id=get_user_id_by_cookie(requests)
 
-    # Create services
     task_service=TaskService(db)
 
-    # Get tasks
     task=task_service.get_task_by_id_and_owner_id(
         task_id, 
         user_id
     )
 
-    # Send task
     return task
