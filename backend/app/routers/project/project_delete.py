@@ -16,24 +16,26 @@ router=APIRouter()
 )
 def delete_project(
     request: Request, 
-    project_id: int,
+    project_id: int,  
     db=Depends(get_db)
 ) -> dict:
+    if project_id <= 0:
+        raise HTTPException(
+            status_code=422,
+            detail="Project id must be greater than 0"
+        )
+    
     project_service=ProjectService(db)
-
     user_id=get_user_id_by_cookie(request)
-
     is_deleted=project_service.delete_project(
         user_id, 
         project_id
     )
-    
     if is_deleted is None:
         raise HTTPException(
             status_code=404,
             detail="Project not found!"
         )
-
     return {
         "message": "Project has deleted!"
     }

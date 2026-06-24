@@ -22,6 +22,12 @@ def read_task_project(
     request: Request,
     db=Depends(get_db)
 ) -> dict:
+    if project_id <= 0 or task_id <= 0: 
+        raise HTTPException(
+            status_code=422, 
+            detail="Id must be greater than 0"
+        )
+
     task_service=TaskService(db)
 
     user_id=get_user_id_by_cookie(request)

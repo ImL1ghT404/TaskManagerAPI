@@ -21,22 +21,25 @@ def read_project(
     request: Request,
     db=Depends(get_db)
 ) -> dict:
-    # Create services
+    if project_id <= 0:
+        raise HTTPException(
+            status_code=422, 
+            detail="Project id must be greater than 0"
+        )
+
     project_service=ProjectService(db)
 
-    # Get user_id
     user_id=get_user_id_by_cookie(request)
 
-    # Get porjects
     project=project_service.get_project_by_id_and_founder_id(
         user_id,
         project_id
     )
+
     if project is None:
         raise HTTPException(
             status_code=404,
             detail="Project has not found!"
         )
 
-    # Send response
     return project

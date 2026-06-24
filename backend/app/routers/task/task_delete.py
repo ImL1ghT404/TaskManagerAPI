@@ -20,6 +20,12 @@ def delete_task(
     requests: Request, 
     db=Depends(get_db)
 ):
+    if task_id <= 0:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid project id"
+        )
+
     task_service=TaskService(db)
 
     user_id=get_user_id_by_cookie(requests)

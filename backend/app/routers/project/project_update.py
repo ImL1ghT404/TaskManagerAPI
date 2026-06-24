@@ -23,6 +23,12 @@ def update_project(
     request: Request,
     db=Depends(get_db)
 ) -> dict:
+    if project_id <= 0:
+        raise HTTPException(
+            status_code=422, 
+            detail="Project id must be greater than 0"
+        )
+    
     project_service=ProjectService(db)
 
     user_id=get_user_id_by_cookie(request)

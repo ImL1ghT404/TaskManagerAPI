@@ -1,18 +1,5 @@
-# fastapi
-# psycopg
-# dotenv
-# uvicorn
-# sqlalchemy
-# alembic
-# pydantic
-# bcrypt
-# PyJWT
-# pydantic[email]
-# pytest
-
-
 fastapi==0.116.1
-psycopg==3.3.0
+psycopg[binary]
 python-dotenv==1.1.1
 uvicorn==0.48.0
 sqlalchemy==2.0.50
@@ -22,3 +9,5 @@ bcrypt==5.0.0
 PyJWT==2.10.1
 email-validator==2.3.0
 pytest==8.4.1
+pytest-asyncio
+httpx

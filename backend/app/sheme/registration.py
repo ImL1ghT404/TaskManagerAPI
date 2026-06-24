@@ -4,7 +4,8 @@ from pydantic import Field, EmailStr
 class Registration(Base):
     username: str = Field(
         min_length=3,
-        max_length=16
+        max_length=16,
+        pattern=r'^[\w\s\-]+$'
     )
 
     email: EmailStr

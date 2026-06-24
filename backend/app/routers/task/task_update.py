@@ -24,6 +24,12 @@ def update_task(
     requests: Request, 
     db=Depends(get_db)
 ) -> dict:
+    if task_id <= 0:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid project id"
+        )
+
     user_id=get_user_id_by_cookie(requests)
 
     task_service=TaskService(db)

@@ -1,6 +1,7 @@
 from fastapi import (
     APIRouter, 
-    Depends
+    Depends,
+    HTTPException
 )
 from fastapi.requests import Request
 from app.models.base import get_db
@@ -20,6 +21,12 @@ def get_tasks(
     requests: Request, 
     db=Depends(get_db)
 ) -> dict:
+    if task_id <= 0:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid project id"
+        )
+
     user_id=get_user_id_by_cookie(requests)
 
     task_service=TaskService(db)
@@ -28,5 +35,11 @@ def get_tasks(
         task_id, 
         user_id
     )
+
+    if task is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Task has not found!"
+        )
 
     return task

@@ -61,7 +61,12 @@ def login(
         TokenType.refresh
     )
 
-    response.set_cookie(
+    json_response=JSONResponse(
+        status_code=200,
+        content={"message": "Login successful"}
+    )
+
+    json_response.set_cookie(
         key="access_token",
         value=access_token,
         httponly=True,
@@ -70,7 +75,7 @@ def login(
         max_age=ACCESS_EXP_TIME
     )
 
-    response.set_cookie(
+    json_response.set_cookie(
         key="refresh_token",
         value=refresh_token,
         httponly=True,
@@ -79,4 +84,4 @@ def login(
         max_age=REFRESH_EXP_TIME
     )
 
-    return {"message": "Login successful"}
+    return json_response

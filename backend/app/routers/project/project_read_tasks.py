@@ -1,6 +1,7 @@
 from fastapi import (
     APIRouter, 
-    Depends
+    Depends,
+    HTTPException
 )
 from fastapi.requests import Request
 from app.services.database.task import TaskService
@@ -21,6 +22,12 @@ def read_task_project(
     request: Request,
     db=Depends(get_db)
 ) -> dict:
+    if project_id <= 0:
+        raise HTTPException(
+            status_code=400, 
+            detail="Project id must be greater than 0"
+        )
+    
     task_service=TaskService(db)
 
     user_id=get_user_id_by_cookie(request)
@@ -30,6 +37,9 @@ def read_task_project(
         project_id
     )
 
+    if tasks is None:
+        raise HTTPException(status_code=404, detail="Project not found")
+    
     return {
         "tasks": tasks
     }
