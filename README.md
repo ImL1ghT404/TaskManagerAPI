@@ -20,7 +20,7 @@ REST API для управління задачами та проектами з
 - Docker Compose
 
 ### Installation
-git clone https://github.com/yourname/TaskManager
+git clone https://github.com/ImL1ghT404/TaskManagerAPI
 cd TaskManager
 cp .env.example .env
 docker compose up --build
